@@ -20,7 +20,10 @@ std::string UnescapeConfigCommand(const std::string& raw) {
     std::string out;
     out.reserve(raw.size());
     for (size_t i = 0; i < raw.size(); ++i) {
-        if (raw[i] == '\\' && i + 2 < raw.size() && raw[i + 1] == '\\' && raw[i + 2] == ';') {
+        if (raw[i] == '\\' && i + 3 < raw.size() && raw[i + 1] == '\\' && raw[i + 2] == '\\' && raw[i + 3] == ';') {
+            out += "\\;";
+            i += 3;
+        } else if (raw[i] == '\\' && i + 2 < raw.size() && raw[i + 1] == '\\' && raw[i + 2] == ';') {
             out += "\\;";
             i += 2;
         } else if (raw[i] == '\\' && i + 1 < raw.size() && (raw[i + 1] == '|' || raw[i + 1] == ';')) {

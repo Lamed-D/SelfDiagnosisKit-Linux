@@ -204,7 +204,7 @@ rule ssh_root_bruteforce {
         desc = "4 or more root SSH failures within 60 seconds"
         module = "lineparse"
         target = "NonVolatile"
-        filename = "/^auth\.log$/"
+        filename = "/^auth\\.log$/"
         score = 2
         export = "[FILENAME] line [LINEOFFSET]: [DATA]"
     condition:
@@ -262,7 +262,7 @@ rule php_eval_webshell {
         title = "PHP Eval Base64 Webshell"
         desc = "Detects eval(base64_decode($_POST...)) webshell pattern"
         target = "NonVolatile"
-        filename = "/\.php$/"
+        filename = "/\\.php$/"
         score = 2
         export = "[PATH] ([IDENTIFIER]): [DATA]"
     strings:
@@ -294,6 +294,8 @@ rule php_eval_webshell {
         ExitCode rc = scanner.ScanAllRules(rulesDir.string(), ruleList, collectDir.string(),
                                            prof, "selftest_report", report);
         check("YaraScanner ScanAllRules exit OK", rc == ExitCode::Ok);
+        check("YARA zero rule compile/runtime errors", report.errorCount == 0,
+              "errors=" + std::to_string(report.errorCount));
         check("YARA serious detections (expected 3)", report.seriousCount == 3,
               "serious=" + std::to_string(report.seriousCount));
         check("YARA warning detections (expected 2)", report.warningCount == 2,
@@ -332,6 +334,7 @@ rule php_eval_webshell {
         bool wrongPwRejected = !ExtractMaybeEncryptedArchive(archPath, extractDir.string(), "WrongPass!9999", decErr);
         check("Archive wrong password rejected", wrongPwRejected);
 
+        decErr.clear();
         bool decOk = ExtractMaybeEncryptedArchive(archPath, extractDir.string(), "StrongPass!2026", decErr);
         check("Archive decrypt & extract round-trip",
               decOk && fs::exists(extractDir / "CollectFile" / "Volatile" / "ps_dmp") &&
