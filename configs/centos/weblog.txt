@@ -1,0 +1,12 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+false,_apache_
+true,_apache_doc_
+false,_nginx_
+true,_nginx_doc_
+false,_tomcat_
+#

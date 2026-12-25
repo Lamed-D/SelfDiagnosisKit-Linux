@@ -1,0 +1,11 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,df -h,df_dmp
+true,blkid,blkid_dmp
+true,/proc/partitions
+true,/etc/fstab
+#

@@ -1,0 +1,14 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,/etc/*.conf
+true,/etc/*/*.conf
+true,_yum_
+true,/etc/php
+true,_mariadb_
+true,_mysqldb_
+true,_postgresqldb_
+#

@@ -1,0 +1,43 @@
+# Build directories
+build/
+build-*/
+dist/
+out/
+*.o
+*.a
+*.so
+selfdiag
+selfdiag_*
+
+# Runtime artifacts & forensic evidence (NEVER commit real host data)
+CollectFile/
+ResultFile/
+ParseLog/
+rules.conf
+yara.log
+collect.log
+filetree.txt
+hash.txt
+integrity.json
+selftest*.log
+*.tar
+*.tar.gz
+*.tgz
+*.tar.gz.enc
+*.zip
+*.html
+*.json
+!vcpkg.json
+!examples/**
+*.txt
+!configs/**/*.txt
+!CMakeLists.txt
+
+# Real/proprietary YARA rules directory (only examples/rules/ is tracked)
+rules/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

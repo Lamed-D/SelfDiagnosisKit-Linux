@@ -1,0 +1,33 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,/root/.history
+true,/root/.bash_history
+true,/root/.sh_history
+true,/root/.ksh_history
+true,/root/.zsh_history
+true,/root/.tcsh_history
+true,/root/.profile
+true,/root/.bashrc
+true,/root/.zshrc
+true,/home/*/.history
+true,/home/*/.bash_history
+true,/home/*/.sh_history
+true,/home/*/.ksh_history
+true,/home/*/.zsh_history
+true,/home/*/.tcsh_history
+true,/home/*/.profile
+true,/home/*/.bashrc
+true,/home/*/.zshrc
+true,/var/spool/mail/root
+true,/etc/passwd
+true,/etc/group
+true,/etc/skel
+true,/etc/profile
+true,/home/*/.viminfo
+true,/root/.viminfo
+true,(cut -d: -f1-3 /etc/passwd | grep -E ':[0-9]{4}$' | cut -d: -f1),homeuser_dmp
+#

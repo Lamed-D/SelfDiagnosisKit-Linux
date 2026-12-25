@@ -1,0 +1,18 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,/var/log/auth.log
+true,/var/log/secure
+true,/var/log/syslog
+true,/var/log/messages
+true,/var/log/audit/audit.log
+true,/var/log/cron
+true,/var/log/wtmp
+true,/var/log/btmp
+true,/var/run/utmp
+true,/run/utmp
+true,/var/opt/mssql/log/errorlog*
+#

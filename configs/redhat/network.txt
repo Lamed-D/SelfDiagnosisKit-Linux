@@ -1,0 +1,18 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,ip a,ip_dmp
+true,ss -anp,session_dmp
+true,ip n show,arp_dmp
+true,/etc/sysconfig/network-scripts
+true,/etc/hosts
+true,/etc/hosts.allow
+true,/etc/hosts.deny
+true,ip r,route_dmp
+true,lsof -i -P -n,openedsocket_dmp
+true,ss -0bp,bpflist_dmp
+true,(netstat -anwp | grep -E ':1 \|:6 \|:17' | sed -e 's/^/Hackdiag_True,/'),netstat_rawsock_dmp
+#

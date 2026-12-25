@@ -1,0 +1,16 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,(for f in /etc/pam.conf /etc/pam.d/system-auth /etc/pam.d/password-auth /etc/pam.d/postlogin /etc/pam.d/sshd /etc/pam.d/su /etc/pam.d/sudo /etc/pam.d/login /etc/pam.d/vsftpd; do if [ -f "$f" ]; then echo "===== FILE: $f ====="; cat "$f"; echo; fi; done),pam_dmp
+true,(if command -v getcap >/dev/null 2>&1; then for d in /tmp /var/tmp /dev/shm /home; do [ -d "$d" ] && getcap -r "$d" 2>/dev/null; done; fi),capability_dmp
+true,(echo "[lsmod]"; lsmod 2>/dev/null; echo "[proc_modules]"; cat /proc/modules 2>/dev/null; echo "[nonstandard_ko_files]"; find /tmp /var/tmp /dev/shm /home /usr/local /opt -maxdepth 5 -type f \( -name "*.ko" -o -name "*.ko.xz" -o -name "*.ko.zst" \) 2>/dev/null),lkm_dmp
+true,(for f in /etc/sysctl.conf /etc/sysctl.d/*.conf; do if [ -f "$f" ]; then echo "===== FILE: $f ====="; cat "$f"; echo; fi; done),sysctl_dmp
+true,(if [ -f /etc/selinux/config ]; then echo "[selinux_config]"; cat /etc/selinux/config; fi; if [ -d /etc/apparmor.d/disable ]; then echo "[apparmor_disabled_profiles]"; find /etc/apparmor.d/disable -maxdepth 1 -type l -print; fi),mac_security_dmp
+true,(for f in /etc/rsyslog.conf /etc/rsyslog.d/*.conf /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*.conf; do if [ -f "$f" ]; then echo "===== FILE: $f ====="; cat "$f"; echo; fi; done),log_pipeline_dmp
+true,./script/find_so.sh,so_dmp
+true,./script/find_aws_access_key_id.sh,aws_access_key_dmp
+true,./script/find_github_pat.sh,github_pat_dmp
+#

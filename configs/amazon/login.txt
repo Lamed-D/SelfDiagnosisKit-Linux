@@ -1,0 +1,15 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,whoami,whoami_dmp
+true,w,w_dmp
+true,who -a,who_dmp
+true,who -b,wholastboot_dmp
+true,last,last_dmp
+true,lastb,lastb_dmp
+true,lastlog,lastlog_dmp
+true,finger,finger_dmp
+#

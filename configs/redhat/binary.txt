@@ -1,0 +1,12 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,_binfiles_
+true,(ls -l /var/run/*.pid /var/run/*.lock 2>/dev/null | awk '$5 == 0 {print "Hackdiag_True,"$9}'),varrunzero_dmp
+true,(ls -al /var/run/),runfilelist_dmp
+true,./script/copy_exe.sh,exe_dmp
+true,(sudo -V),sudo_version
+#

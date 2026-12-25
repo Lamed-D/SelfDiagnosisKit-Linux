@@ -1,0 +1,108 @@
+name: CI Build & Self-Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  ubuntu-build-test:
+    name: Ubuntu x86_64 Build & Integration Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libyara-dev libssl-dev zlib1g-dev
+
+      - name: Configure & Build (Release)
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+
+      - name: Run Automated Self-Test
+        run: |
+          ./build/selfdiag --selftest build/selftest.log
+          ctest --test-dir build --output-on-failure
+
+      - name: Validate Example YARA Rules (check_detail)
+        run: |
+          ./build/selfdiag --check-detail ./examples/rules
+
+      - name: Live Linux Diagnosis Smoke Test
+        run: |
+          mkdir -p /tmp/sdk_smoke_out
+          ./build/selfdiag --diagnosis --no-root-check --no-password \
+            --config ./configs/ubuntu \
+            --rules ./examples/rules \
+            --out /tmp/sdk_smoke_out
+          ls -la /tmp/sdk_smoke_out
+          test -f /tmp/sdk_smoke_out/yara.log
+          ls /tmp/sdk_smoke_out/*.html /tmp/sdk_smoke_out/*_report.json /tmp/sdk_smoke_out/*.tar.gz
+
+      - name: Upload Ubuntu Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: selfdiag-ubuntu-x86_64
+          path: build/selfdiag
+          retention-days: 14
+
+  static-musl-build:
+    name: Alpine Static ELF (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            platform: linux/amd64
+          - arch: aarch64
+            platform: linux/arm64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU (for ARM64)
+        if: matrix.arch == 'aarch64'
+        uses: docker/setup-qemu-action@v3
+
+      - name: Build 100% Static musl ELF inside Alpine
+        run: |
+          mkdir -p dist/${{ matrix.arch }}
+          docker run --rm --platform ${{ matrix.platform }} \
+            -v "$PWD:/work" -w /work \
+            alpine:3.20 sh -eu -c '
+              apk add --no-cache build-base cmake pkgconf \
+                curl tar gzip openssl-dev openssl-libs-static \
+                zlib-dev zlib-static linux-headers file
+              curl -sSL https://github.com/VirusTotal/yara/releases/download/v4.5.2/yara-4.5.2.tar.gz -o /tmp/yara.tar.gz
+              tar -xzf /tmp/yara.tar.gz -C /tmp
+              cd /tmp/yara-4.5.2
+              ./configure --prefix=/usr/local --enable-static --disable-shared --with-crypto --disable-magic --disable-cuckoo
+              make -j"$(nproc)" install
+              cd /work
+              export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+              cmake -B build-static-${{ matrix.arch }} \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DSDK_STATIC_BUILD=ON
+              cmake --build build-static-${{ matrix.arch }} -j"$(nproc)"
+              strip build-static-${{ matrix.arch }}/selfdiag
+              file build-static-${{ matrix.arch }}/selfdiag
+              file build-static-${{ matrix.arch }}/selfdiag | grep -qi "static"
+              ./build-static-${{ matrix.arch }}/selfdiag --selftest
+              cp build-static-${{ matrix.arch }}/selfdiag dist/${{ matrix.arch }}/selfdiag
+            '
+
+      - name: Upload Static ELF Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: selfdiag-static-${{ matrix.arch }}
+          path: dist/${{ matrix.arch }}/selfdiag
+          retention-days: 14

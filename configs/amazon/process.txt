@@ -1,0 +1,15 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,_process_
+false,unhide -d brute,unhide_dmp
+true,vmstat,vmstat_dmp
+true,lsmod,module_dmp
+true,lsof -w,openedfile_dmp
+true,systemctl list-unit-files,service_dmp
+true,service --status-all,service_dmp
+true,ls -alR /proc/*/exe\;sleep 0,proclist_dmp
+#

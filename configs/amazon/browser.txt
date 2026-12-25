@@ -1,0 +1,14 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,/root/.mozilla/firefox/*.default/places.sqlite
+true,/home/*/.mozilla/firefox/*.default/places.sqlite
+true,/home/*/.mozilla/firefox/*.default-release/places.sqlite
+true,/root/.config/google-chrome/Default/History
+true,/home/*/.config/google-chrome/Default/History
+true,/root/.config/chromium/Default/History
+true,/home/*/.config/chromium/Default/History
+#

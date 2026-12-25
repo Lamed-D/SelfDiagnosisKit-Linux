@@ -1,0 +1,17 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,date,date_dmp
+true,timedatectl,timezone_dmp
+true,uptime,uptime_dmp
+true,uname -a,uname_dmp
+true,/etc/*release
+true,runlevel,runlevel_dmp
+true,dmesg,dmesg_dmp
+true,locale,locale_dmp
+true,lscpu,lscpu_dmp
+true,sestatus,selinux_dmp
+#

@@ -1,0 +1,16 @@
+# SelfDiagnosisKit-Linux collection profile
+# Format:
+#   enable,command,dumped_file
+#   enable,/file/or/directory/or/glob
+#   enable,_special_collector_
+#
+true,/etc/cron.d
+true,/etc/cron.daily
+true,/etc/cron.hourly
+true,/etc/cron.monthly
+true,/etc/cron.weekly
+true,/etc/crontab
+true,/var/spool/cron
+true,/etc/init.d
+true,/etc/rc.local
+#
