@@ -33,8 +33,8 @@ selftest*.log
 !configs/**/*.txt
 !CMakeLists.txt
 
-# Real/proprietary YARA rules directory (only examples/rules/ is tracked)
-rules/
+# Real/proprietary YARA rules directory at repo root (only examples/rules/ is tracked)
+/rules/
 
 # IDE / OS
 .vscode/
