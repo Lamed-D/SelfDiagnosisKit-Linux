@@ -106,7 +106,7 @@ LoweredRuleSource LowerCustomModules(const std::string& rawSource) {
     std::string src = StripYaraComments(rawSource);
 
     // Strip `import "lineparse"` and `import "utmp"` while preserving line count
-    static const std::regex kCustomImportRe(R"(\bimport\s+"(lineparse|utmp)")");
+    static const std::regex kCustomImportRe(R"re(\bimport\s+"(lineparse|utmp)")re");
     std::string noImports;
     {
         std::sregex_iterator it(src.begin(), src.end(), kCustomImportRe);

@@ -42,8 +42,11 @@ struct TarHeader {
 static_assert(sizeof(TarHeader) == 512, "TarHeader must be 512 bytes");
 
 void WriteOctal(char* dst, size_t width, uint64_t val) {
-    std::snprintf(dst, width, "%0*llo", static_cast<int>(width - 1),
-                  static_cast<unsigned long long>(val));
+    char tmp[32]{};
+    int digits = static_cast<int>(width > 1 ? width - 1 : 0);
+    std::snprintf(tmp, sizeof(tmp), "%0*llo", digits, static_cast<unsigned long long>(val));
+    std::memcpy(dst, tmp, width - 1);
+    dst[width - 1] = '\0';
 }
 
 uint64_t ParseOctal(const char* src, size_t width) {

@@ -43,12 +43,13 @@ jobs:
           docker run --rm --platform ${{ matrix.platform }} \
             -v "$PWD:/work" -w /work \
             alpine:3.20 sh -eu -c '
-              apk add --no-cache build-base cmake pkgconf \
+              apk add --no-cache build-base cmake pkgconf autoconf automake libtool flex bison \
                 curl tar gzip openssl-dev openssl-libs-static \
                 zlib-dev zlib-static linux-headers file
-              curl -sSL https://github.com/VirusTotal/yara/releases/download/v4.5.2/yara-4.5.2.tar.gz -o /tmp/yara.tar.gz
+              curl -fsSL https://github.com/VirusTotal/yara/archive/refs/tags/v4.5.2.tar.gz -o /tmp/yara.tar.gz
               tar -xzf /tmp/yara.tar.gz -C /tmp
               cd /tmp/yara-4.5.2
+              ./bootstrap.sh
               ./configure --prefix=/usr/local --enable-static --disable-shared --with-crypto --disable-magic --disable-cuckoo
               make -j"$(nproc)" install
               cd /work

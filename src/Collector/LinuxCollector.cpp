@@ -88,7 +88,9 @@ bool LinuxCollector::ExecuteShellToFile(const std::string& command, const std::s
         // Child process: create own process group so timeout can clean up pipelines cleanly
         setpgid(0, 0);
         if (!cwd.empty()) {
-            (void)chdir(cwd.c_str());
+            if (chdir(cwd.c_str()) != 0) {
+                // Keep inherited working directory
+            }
         }
         int fd = open(outFile.c_str(), O_WRONLY | O_CREAT | O_APPEND, 0640);
         if (fd >= 0) {
